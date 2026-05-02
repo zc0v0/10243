@@ -122,7 +122,7 @@ public class GameWindow extends JFrame implements EventManager.EventListener {
         updateUI();
     }
 
-    private void newGame() {
+    public void newGame() {
         int result = JOptionPane.showConfirmDialog(this,
             "确定要开始新游戏吗？当前进度将丢失。",
             "新游戏",

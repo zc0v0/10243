@@ -16,12 +16,12 @@ public class InfoPanel extends JPanel implements EventManager.EventListener {
     private GameLogic gameLogic;
     private EventManager eventManager;
 
-    private JLabel moneyLabel;
-    private JLabel tickLabel;
-    private JLabel nodeCountLabel;
-    private JLabel edgeCountLabel;
-    private JLabel successRateLabel;
-    private JLabel redundancyLabel;
+    private JPanel moneyLabel;
+    private JPanel tickLabel;
+    private JPanel nodeCountLabel;
+    private JPanel edgeCountLabel;
+    private JPanel successRateLabel;
+    private JPanel redundancyLabel;
 
     private JTextPane logPane;
     private JTable demandTable;
@@ -95,8 +95,8 @@ public class InfoPanel extends JPanel implements EventManager.EventListener {
         return outerPanel;
     }
 
-    private JLabel createStatusCard(String title, String value, Color color) {
-        JLabel label = new JLabel() {
+    private JPanel createStatusCard(String title, String value, Color color) {
+        JPanel panel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2d = (Graphics2D) g;
@@ -111,35 +111,37 @@ public class InfoPanel extends JPanel implements EventManager.EventListener {
                 );
                 g2d.setPaint(gradient);
                 
-                RoundRectangle2D background = new RoundRectangle2D.Double(0, 0, width - 1, height - 1, 10, 10);
+                RoundRectangle2D background = new RoundRectangle2D.Double(0, 0, width - 1, height - 1, 12, 12);
                 g2d.fill(background);
                 
                 g2d.setColor(color.darker());
-                g2d.setStroke(new BasicStroke(1));
+                g2d.setStroke(new BasicStroke(1.5f));
                 g2d.draw(background);
                 
                 super.paintComponent(g);
             }
         };
         
-        label.setLayout(new BorderLayout());
-        label.setOpaque(false);
-        label.setPreferredSize(new Dimension(100, 50));
-        label.setBorder(BorderFactory.createEmptyBorder(5, 8, 5, 8));
+        panel.setLayout(new BorderLayout(0, 3));
+        panel.setOpaque(false);
+        panel.setPreferredSize(new Dimension(150, 65));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
 
         JLabel titleLabel = new JLabel(title);
         titleLabel.setForeground(Color.WHITE);
-        titleLabel.setFont(new Font("Microsoft YaHei", Font.PLAIN, 11));
+        titleLabel.setFont(new Font("Microsoft YaHei", Font.PLAIN, 13));
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         JLabel valueLabel = new JLabel(value);
         valueLabel.setForeground(Color.WHITE);
-        valueLabel.setFont(new Font("Microsoft YaHei", Font.BOLD, 16));
+        valueLabel.setFont(new Font("Microsoft YaHei", Font.BOLD, 20));
+        valueLabel.setHorizontalAlignment(SwingConstants.CENTER);
         valueLabel.setName("valueLabel");
 
-        label.add(titleLabel, BorderLayout.NORTH);
-        label.add(valueLabel, BorderLayout.SOUTH);
+        panel.add(titleLabel, BorderLayout.NORTH);
+        panel.add(valueLabel, BorderLayout.CENTER);
 
-        return label;
+        return panel;
     }
 
     private JPanel createLogPanel() {
@@ -308,8 +310,8 @@ public class InfoPanel extends JPanel implements EventManager.EventListener {
             new Color(147, 112, 219));
     }
 
-    private void updateStatusCard(JLabel label, String title, String value, Color color) {
-        for (Component c : label.getComponents()) {
+    private void updateStatusCard(JPanel panel, String title, String value, Color color) {
+        for (Component c : panel.getComponents()) {
             if (c instanceof JLabel) {
                 JLabel child = (JLabel) c;
                 if ("valueLabel".equals(child.getName())) {
@@ -317,7 +319,7 @@ public class InfoPanel extends JPanel implements EventManager.EventListener {
                 }
             }
         }
-        label.repaint();
+        panel.repaint();
     }
 
     private void updateDemandTable() {
